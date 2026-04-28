@@ -1,0 +1,39 @@
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# IDE y editores
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.code-workspace
+
+# Node (si en el futuro usas npm)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Variables de entorno
+.env
+.env.local
+.env.*.local
+
+# Archivos temporales
+*.tmp
+*.temp
+~*
+
+# Imágenes generadas
+assets/generated/*
+!assets/generated/.gitkeep
+
+# Archivos de compilación
+dist/
+build/
+
+# Logs
+*.log
+logs/

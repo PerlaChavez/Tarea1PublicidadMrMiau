@@ -1,0 +1,17 @@
+mkdir MrMiauPromo
+cd MrMiauPromo
+touch index.html style.css script.js README.md
+mkdir assets
+cd assets
+touch logo.png default-image.jpg
+mkdir generated
+cd ..
+
+# Inicializar repositorio Git
+git init
+git add .
+git commit -m 'Initial commit: estructura base MrMiauPromo'
+
+# Subir a GitHub
+git remote add origin <URL-del-repositorio>
+git push -u origin main

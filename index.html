@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mr. Miau Promo - Generador de Imágenes Promocionales</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <img src="assets/logo.png" alt="Mr. Miau Logo" class="logo">
+    <nav>
+      <a href="#" id="inicio" class="nav-link active">Inicio</a>
+      <a href="#" id="tuPromo" class="nav-link">Tu Promo</a>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <!-- VISTA INICIO: Selector de mes + imagen preseleccionada -->
+    <section id="inicio-section" class="view-section active">
+      <h2>Descarga la imagen promocional del mes</h2>
+      
+      <!-- Selector de mes -->
+      <div class="months-selector">
+        <div class="month-btn active" data-month="0">
+          <span class="month-name">Enero</span>
+        </div>
+        <div class="month-btn" data-month="1">
+          <span class="month-name">Febrero</span>
+        </div>
+        <div class="month-btn" data-month="2">
+          <span class="month-name">Marzo</span>
+        </div>
+        <div class="month-btn" data-month="3">
+          <span class="month-name">Abril</span>
+        </div>
+        <div class="month-btn" data-month="4">
+          <span class="month-name">Mayo</span>
+        </div>
+        <div class="month-btn" data-month="5">
+          <span class="month-name">Junio</span>
+        </div>
+        <div class="month-btn" data-month="6">
+          <span class="month-name">Julio</span>
+        </div>
+        <div class="month-btn" data-month="7">
+          <span class="month-name">Agosto</span>
+        </div>
+        <div class="month-btn" data-month="8">
+          <span class="month-name">Septiembre</span>
+        </div>
+        <div class="month-btn" data-month="9">
+          <span class="month-name">Octubre</span>
+        </div>
+        <div class="month-btn" data-month="10">
+          <span class="month-name">Noviembre</span>
+        </div>
+        <div class="month-btn" data-month="11">
+          <span class="month-name">Diciembre</span>
+        </div>
+      </div>
+
+      <!-- Información del mes y imagen -->
+      <div class="month-content">
+        <h3 id="monthTitle">Enero</h3>
+        <p id="monthDescription"></p>
+        
+        <!-- Canvas para imagen generada o imagen por defecto -->
+        <canvas id="promoCanvas" class="promo-img" width="540" height="675"></canvas>
+      </div>
+
+      <!-- Pie de página fijo -->
+      <p class="footer-msg">
+        Entrega SIN costo extra en todas las estaciones del metro de la CDMX o por solo 50 pesitos lo mandamos a tu casa en cualquier parte de la república.
+      </p>
+
+      <!-- Botón de descarga -->
+      <button class="download-btn" id="downloadInitial">📥 DESCARGAR</button>
+    </section>
+
+    <!-- VISTA TU PROMO: Personalización -->
+    <section id="tuPromo-section" class="view-section">
+      <h2>Personaliza tu Promo</h2>
+      
+      <div class="promo-container">
+        <!-- Formulario de personalización -->
+        <div class="form-group">
+          <h3>Configura tu promoción</h3>
+          
+          <!-- Selector de mes -->
+          <label for="selectMonth">Elige un mes/festividad:</label>
+          <select id="selectMonth" class="input-field">
+            <option value="0">Enero</option>
+            <option value="1">Febrero</option>
+            <option value="2">Marzo</option>
+            <option value="3">Abril</option>
+            <option value="4">Mayo - Día de Madres</option>
+            <option value="5">Junio - Día del Padre</option>
+            <option value="6">Julio</option>
+            <option value="7">Agosto</option>
+            <option value="8">Septiembre - Mes Patrio</option>
+            <option value="9">Octubre</option>
+            <option value="10">Noviembre</option>
+            <option value="11">Diciembre</option>
+          </select>
+
+          <!-- Inputs personalizados -->
+          <label for="slogan">Slogan personalizado:</label>
+          <input type="text" id="slogan" class="input-field" placeholder="Ej: Para el guerito de la casa!" maxlength="60">
+
+          <label for="tipoGato">Tipo de gato:</label>
+          <select id="tipoGato" class="input-field">
+            <option value="naranja">Gato Naranja</option>
+            <option value="blanco">Gato Blanco</option>
+            <option value="gris">Gato Gris</option>
+            <option value="negro">Gato Negro</option>
+            <option value="tricolor">Gato Tricolor</option>
+            <option value="atigrado">Gato Atigrado</option>
+          </select>
+
+          <label for="ambiente">Ambiente y vestimenta:</label>
+          <input type="text" id="ambiente" class="input-field" placeholder="Ej: Bandera de Estados Unidos" maxlength="40">
+
+          <!-- Botones de acción -->
+          <div class="button-group">
+            <button class="save-btn" id="saveFavorite">💾 Guardar frase favorita</button>
+            <button class="generate-btn" id="generateImage">✨ GENERAR IMAGEN</button>
+          </div>
+
+          <!-- Selector de frases guardadas -->
+          <label for="frasesGuardadas">O elige una frase guardada:</label>
+          <div class="select-group">
+            <select id="frasesGuardadas" class="input-field">
+              <option value="">-- Sin guardar --</option>
+              <option value="Para el guerito de la casa">Para el guerito de la casa</option>
+              <option value="El rey del hogar">El rey del hogar</option>
+              <option value="Gatito patriota">Gatito patriota</option>
+            </select>
+            <button class="delete-btn" id="deleteFavorite" title="Eliminar frase">🗑️</button>
+          </div>
+        </div>
+
+        <!-- Vista previa del canvas -->
+        <div class="preview-group">
+          <h3>Vista previa</h3>
+          <canvas id="promoCanvasPreview" class="promo-preview" width="540" height="675"></canvas>
+          <button class="download-btn" id="downloadPreview" style="display: none;">📥 DESCARGAR</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast de notificación -->
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
